@@ -134,10 +134,11 @@ export async function submitContact(
   // 3. Spam layers: honeypot, minimum fill time, link count, bot challenge.
   const honeypot = String(formData.get("website") ?? "").trim();
   const startedAt = Number(formData.get("formStartedAt") ?? 0);
+  const elapsed = Date.now() - startedAt;
+  // A negative elapsed time means the visitor's clock is ahead of the server
+  // clock, so only a small non-negative elapsed time counts as "too fast".
   const tooFast =
-    Number.isFinite(startedAt) &&
-    startedAt > 0 &&
-    Date.now() - startedAt < LIMITS.minFillTimeMs;
+    Number.isFinite(startedAt) && startedAt > 0 && elapsed >= 0 && elapsed < LIMITS.minFillTimeMs;
   const spamFlags = honeypot.length > 0 || tooFast || looksLikeSpam(data.message);
 
   const forwardedFor = requestHeaders.get("x-forwarded-for") ?? "";

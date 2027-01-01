@@ -55,6 +55,12 @@ Date: 2026-12-31. Environment: Windows, Node 26, npm 12, local production build
 - Home page hides the Featured strip when no real featured project exists.
 - Contact submissions stored with hashed IP only; no raw IP column exists.
 
+Live site (https://insightforge-portfolio.vercel.app): every route returned
+200 (404 for an unknown URL), the sitemap uses the production URL, security
+headers are present, the CV PDF downloads, and all 9 end-to-end tests passed
+against the live deployment, including a contact form submission stored in
+Neon with status `new`.
+
 ## Not tested here
 
 - Lighthouse scores (not run in this environment). Targets: 90+ on mobile Home,

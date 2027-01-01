@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Neutral profile photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#7cc4fa"/>
+    </linearGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12315c"/>
+      <stop offset="1" stop-color="#0b1f3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="228" r="104" fill="url(#fig)"/>
+  <path d="M96 600 C 96 470, 190 396, 300 396 C 410 396, 504 470, 504 600 Z" fill="url(#fig)"/>
+  <g opacity="0.5" stroke="#ffffff" stroke-width="2" fill="none">
+    <circle cx="300" cy="228" r="140"/>
+    <circle cx="300" cy="228" r="176"/>
+  </g>
+</svg>

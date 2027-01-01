@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Abstract natural language processing illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#12315c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc4fa"/>
+      <stop offset="1" stop-color="#bfe0ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#bfe0ff" stroke-width="1">
+    <path d="M0 90H1280M0 180H1280M0 270H1280M0 360H1280M0 450H1280M0 540H1280M0 630H1280"/>
+    <path d="M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+  </g>
+  <!-- text bubbles -->
+  <g>
+    <rect x="90" y="130" width="300" height="86" rx="43" fill="#12315c" stroke="#7cc4fa" stroke-width="2"/>
+    <rect x="140" y="160" width="120" height="10" rx="5" fill="#7cc4fa"/>
+    <rect x="140" y="184" width="190" height="10" rx="5" fill="#94a3b8"/>
+    <rect x="90" y="256" width="250" height="70" rx="35" fill="#16396b" stroke="#3b6597" stroke-width="2"/>
+    <rect x="130" y="282" width="160" height="10" rx="5" fill="#bfe0ff"/>
+    <rect x="90" y="360" width="340" height="86" rx="43" fill="#12315c" stroke="#7cc4fa" stroke-width="2"/>
+    <rect x="140" y="390" width="170" height="10" rx="5" fill="#7cc4fa"/>
+    <rect x="140" y="414" width="240" height="10" rx="5" fill="#94a3b8"/>
+    <rect x="90" y="486" width="280" height="70" rx="35" fill="#16396b" stroke="#3b6597" stroke-width="2"/>
+    <rect x="130" y="512" width="190" height="10" rx="5" fill="#bfe0ff"/>
+  </g>
+  <!-- pipeline -->
+  <g stroke="#7cc4fa" stroke-width="3" fill="none" opacity="0.9">
+    <path d="M470 320 C 560 320, 560 200, 640 200"/>
+    <path d="M470 320 C 560 320, 560 440, 640 440"/>
+    <path d="M640 200 C 720 200, 720 320, 790 320"/>
+    <path d="M640 440 C 720 440, 720 320, 790 320"/>
+    <path d="M860 320 L 1000 320"/>
+  </g>
+  <g>
+    <circle cx="640" cy="200" r="26" fill="url(#accent)"/>
+    <circle cx="640" cy="440" r="26" fill="#12315c" stroke="#7cc4fa" stroke-width="3"/>
+    <circle cx="820" cy="320" r="34" fill="#12315c" stroke="#7cc4fa" stroke-width="3"/>
+    <path d="M806 320 L 834 320 M820 306 L 820 334" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- insight cards -->
+  <g>
+    <rect x="1000" y="262" width="200" height="116" rx="16" fill="#f8fafc"/>
+    <rect x="1024" y="286" width="86" height="12" rx="6" fill="#12315c"/>
+    <rect x="1024" y="310" width="140" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="1024" y="328" width="110" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="1024" y="348" width="70" height="16" rx="8" fill="#7cc4fa"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#bfe0ff" font-size="22" letter-spacing="3">
+    <text x="90" y="630">RAW TEXT</text>
+    <text x="596" y="630">CLEAN · TOKENISE · MODEL</text>
+    <text x="1010" y="630">INSIGHT</text>
+  </g>
+</svg>

@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* Theme is controlled by next-themes: it adds `.dark` to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens (section 2.2 of the brief).
+ * Both themes use the same token names, so components never hard-code colours.
+ * Contrast was tuned for WCAG 2.2 AA: body text >= 4.5:1, large text and UI
+ * boundaries >= 3:1 in both modes.
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #f1f5f9;
+  --surface-2: #e6edf5;
+  --text: #0b1f3a;
+  --muted: #475569;
+  --primary: #12315c;
+  --primary-hover: #0b1f3a;
+  --primary-fg: #ffffff;
+  --accent: #7cc4fa;
+  --accent-fg: #0b1f3a;
+  --accent-text: #1a5fa8;
+  --border: #dbe3ee;
+  --border-strong: #64748b;
+  --ring: #1a5fa8;
+  --shadow: 0 1px 2px rgb(11 31 58 / 0.06), 0 8px 24px -12px rgb(11 31 58 / 0.18);
+  --warning-bg: #fef3c7;
+  --warning-border: #b45309;
+  --warning-text: #78350f;
+  --info-bg: #e0f2fe;
+  --info-border: #0369a1;
+  --info-text: #0c4a6e;
+  --success-bg: #dcfce7;
+  --success-border: #15803d;
+  --success-text: #14532d;
+  --danger-bg: #fee2e2;
+  --danger-border: #b91c1c;
+  --danger-text: #7f1d1d;
+}
+
+.dark {
+  --bg: #0b1f3a;
+  --surface: #12315c;
+  --surface-2: #17386a;
+  --text: #f8fafc;
+  --muted: #a9bacd;
+  --primary: #7cc4fa;
+  --primary-hover: #bfe0ff;
+  --primary-fg: #0b1f3a;
+  --accent: #bfe0ff;
+  --accent-fg: #0b1f3a;
+  --accent-text: #7cc4fa;
+  --border: #25456f;
+  --border-strong: #7d9cc4;
+  --ring: #7cc4fa;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 30px -14px rgb(0 0 0 / 0.55);
+  --warning-bg: #3b2f10;
+  --warning-border: #fbbf24;
+  --warning-text: #fde68a;
+  --info-bg: #0c2d4d;
+  --info-border: #7cc4fa;
+  --info-text: #bfe0ff;
+  --success-bg: #0f2e1e;
+  --success-border: #4ade80;
+  --success-text: #bbf7d0;
+  --danger-bg: #3a1414;
+  --danger-border: #f87171;
+  --danger-text: #fecaca;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* sticky header height */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle entrance animation. Disabled for reduced-motion users below. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal[data-visible="true"] {
+  animation: fade-up 0.38s ease-out both;
+}
+
+/* Only hide the reveal content when JavaScript is available. */
+.no-js .reveal {
+  opacity: 1;
+  animation: none;
+}
+
+/* Decorative background grid used on hero sections. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 40%, transparent 100%);
+}
+
+/* Case-study typography (no extra typography plugin needed). */
+.prose-content {
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose-content > * + * {
+  margin-top: 1.1em;
+}
+.prose-content h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 6rem;
+}
+.prose-content h3 {
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+  font-size: 1.1875rem;
+  font-weight: 650;
+}
+.prose-content p {
+  color: var(--text);
+}
+.prose-content a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.prose-content a:hover {
+  color: var(--primary-hover);
+}
+.prose-content strong {
+  font-weight: 650;
+}
+.prose-content ul,
+.prose-content ol {
+  padding-left: 1.4em;
+}
+.prose-content ul {
+  list-style: disc;
+}
+.prose-content ol {
+  list-style: decimal;
+}
+.prose-content li + li {
+  margin-top: 0.35em;
+}
+.prose-content li::marker {
+  color: var(--accent-text);
+}
+.prose-content blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.prose-content code:not(pre code) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.prose-content hr {
+  margin: 2em 0;
+  border-color: var(--border);
+}
+.prose-content img {
+  border-radius: 0.75rem;
+}
+
+/* Respect reduced-motion: no scroll animation, no entrance animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
+}

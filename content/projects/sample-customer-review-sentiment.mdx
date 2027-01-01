@@ -1,0 +1,113 @@
+---
+slug: sample-customer-review-sentiment
+title: "Sample Project: Customer Review Sentiment Analysis"
+category: nlp
+summary: "A sample case study that shows the NLP layout. It classifies customer reviews as positive or negative with a text pipeline."
+thumbnail:
+  src: /projects/sample-customer-review-sentiment/thumbnail.svg
+  alt: "Abstract NLP illustration: text bubbles flowing through a pipeline into an insight card on a navy background"
+technologies:
+  - Python
+  - NLTK
+  - Scikit-learn
+  - TF-IDF
+  - Naive Bayes
+tags:
+  - sentiment analysis
+  - text classification
+  - opinion mining
+  - preprocessing
+status: completed
+startedOn: "2025-02-10"
+completedOn: "2025-03-02"
+featured: false
+role: "[PLACEHOLDER: your role on this project]"
+isPlaceholder: true
+---
+
+<Callout type="warning" title="Sample content">
+  This is a sample project used to demonstrate the NLP case-study layout.
+  Replace it with a real project, or delete this file before launch.
+</Callout>
+
+<KeyTakeaways
+  items={[
+    "[PLACEHOLDER: add the main finding about customer sentiment]",
+    "[PLACEHOLDER: add the measured model metric after evaluation]",
+    "[PLACEHOLDER: add one limitation, for example sarcasm or domain bias]",
+  ]}
+/>
+
+<Callout type="info" title="NLP pipeline for this project">
+  Raw text → Cleaning and normalisation → Tokenisation → Stopword removal →
+  Stemming/Lemmatisation → TF-IDF → Naive Bayes → Evaluation → Insight.
+</Callout>
+
+## Project overview
+
+[PLACEHOLDER: explain what this NLP project does and what it delivers.]
+
+## Problem statement
+
+[PLACEHOLDER: describe the text problem, for example a review team that cannot read every comment.]
+
+## Project objectives
+
+- [PLACEHOLDER: objective 1]
+- [PLACEHOLDER: objective 2]
+- [PLACEHOLDER: objective 3]
+
+## Dataset or information sources
+
+[PLACEHOLDER: name the text dataset, source, licence, size, language and how you obtained it. Remove usernames and personal data.]
+
+## Tools and technologies used
+
+- **Python and NLTK** for text preprocessing.
+- **Scikit-learn** for TF-IDF features and the Naive Bayes classifier.
+- **Pandas** for data handling.
+
+## Methodology and implementation
+
+1. Lowercase, remove URLs, numbers, punctuation and control characters.
+2. Tokenise the text.
+3. Remove stopwords.
+4. Apply stemming or lemmatisation.
+5. Extract features with TF-IDF.
+6. Train and evaluate a Naive Bayes classifier.
+
+```python
+# Example placeholder code block
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+vectorizer = TfidfVectorizer(max_features=5000)
+X = vectorizer.fit_transform(reviews_clean)
+model = MultinomialNB().fit(X, labels)
+```
+
+## Data preparation or system development process
+
+[PLACEHOLDER: describe the cleaning steps, class balance and how you split the data.]
+
+## Results and key findings
+
+<KeyMetrics>
+  <Metric label="Accuracy" value="[PLACEHOLDER]" />
+  <Metric label="F1 score" value="[PLACEHOLDER]" />
+  <Metric label="Class balance" value="[PLACEHOLDER]" />
+</KeyMetrics>
+
+[PLACEHOLDER: report accuracy, precision, recall and F1 with a confusion matrix. Add class balance because accuracy alone can mislead.]
+
+## Visualisations, screenshots or demonstrations
+
+[PLACEHOLDER: add the confusion matrix and the most important words per class.]
+
+## Business implications and recommendations
+
+[PLACEHOLDER: explain how the findings help the business and what you recommend.]
+
+## Challenges encountered and lessons learned
+
+[PLACEHOLDER: describe limitations such as sarcasm, language or dataset bias, and what you learned.]

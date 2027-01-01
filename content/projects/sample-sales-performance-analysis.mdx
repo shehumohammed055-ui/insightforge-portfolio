@@ -1,0 +1,117 @@
+---
+slug: sample-sales-performance-analysis
+title: "Sample Project: Sales Performance Analysis"
+category: data-analytics
+summary: "A sample case study that shows the layout. It analyses sales data to find which products, regions and periods drive revenue."
+thumbnail:
+  src: /projects/sample-sales-performance-analysis/thumbnail.jpg
+  alt: "Abstract dashboard illustration with bar charts, a line graph and KPI cards on a navy background"
+technologies:
+  - Python
+  - Pandas
+  - SQL
+  - Matplotlib
+  - Seaborn
+tags:
+  - exploratory data analysis
+  - sales
+  - KPI
+  - data cleaning
+status: completed
+startedOn: "2025-01-02"
+completedOn: "2025-01-15"
+featured: false
+role: "[PLACEHOLDER: your role on this project]"
+isPlaceholder: true
+---
+
+<Callout type="warning" title="Sample content">
+  This is a sample project used to demonstrate the layout. Replace it with a
+  real project, or delete this file before launch.
+</Callout>
+
+<KeyTakeaways
+  items={[
+    "[PLACEHOLDER: add the single most important result of this analysis]",
+    "[PLACEHOLDER: add the main recommendation for the business]",
+    "[PLACEHOLDER: add one limitation or next step]",
+  ]}
+/>
+
+## Project overview
+
+[PLACEHOLDER: write 2 to 3 sentences that explain what this project is and what it delivers.]
+
+## Problem statement
+
+[PLACEHOLDER: describe the business problem, who has it and why it matters.]
+
+## Project objectives
+
+- [PLACEHOLDER: objective 1]
+- [PLACEHOLDER: objective 2]
+- [PLACEHOLDER: objective 3]
+
+## Dataset or information sources
+
+[PLACEHOLDER: name the dataset, its source, licence, size and how you obtained it.]
+
+<Figure
+  src="/projects/sample-sales-performance-analysis/thumbnail.jpg"
+  alt="Abstract placeholder illustration for the sample project"
+  caption="Figure 1: Replace this image with a real chart or screenshot from the analysis."
+/>
+
+## Tools and technologies used
+
+- **Python and Pandas** for data cleaning and transformation.
+- **SQL** for extracting and aggregating the data.
+- **Matplotlib and Seaborn** for exploratory charts.
+
+## Methodology and implementation
+
+1. Load and inspect the raw data.
+2. Clean and transform the data.
+3. Run exploratory data analysis.
+4. Answer each objective with a chart or a table.
+5. Summarise the findings and recommendations.
+
+```python
+# Example placeholder code block
+import pandas as pd
+
+df = pd.read_csv("sales.csv")
+df["order_date"] = pd.to_datetime(df["order_date"])
+monthly = df.groupby(df["order_date"].dt.to_period("M"))["revenue"].sum()
+print(monthly.tail())
+```
+
+## Data preparation or system development process
+
+[PLACEHOLDER: describe missing values, duplicates, data types and the steps you took to clean the data.]
+
+## Results and key findings
+
+<KeyMetrics>
+  <Metric label="Rows analysed" value="[PLACEHOLDER]" />
+  <Metric label="Revenue change" value="[PLACEHOLDER]" />
+  <Metric label="Top region" value="[PLACEHOLDER]" />
+</KeyMetrics>
+
+[PLACEHOLDER: describe the results with real numbers after you run the analysis.]
+
+## Visualisations, screenshots or demonstrations
+
+[PLACEHOLDER: add charts or screenshots and a one-line caption for each.]
+
+## Business implications and recommendations
+
+[PLACEHOLDER: explain what the findings mean for the business and what you recommend.]
+
+## Challenges encountered and lessons learned
+
+[PLACEHOLDER: describe the main challenge and what you learned from it.]
+
+## Links and further information
+
+[PLACEHOLDER: add a GitHub repository, notebook or report link in the frontmatter `links` field.]
